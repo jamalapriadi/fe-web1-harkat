@@ -1,0 +1,93 @@
+---
+import "../styles/global.css";
+const { title = "Dashboard" } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{title} | Harkat Store</title>
+    </head>
+    <body class="bg-gray-50 text-gray-900">
+        <header class="fixed top-0 z-50 w-full bg-white border-b border-gray-200 px-4 py-3 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button id="menu-toggle" class="p-2 rounded-lg hover:bg-gray-100 lg:hidden">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-gray-600"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <h1 class="text-xl font-black text-amber-800 tracking-tight">HARKAT STORE</h1>
+            </div>
+            <div class="flex items-center gap-4 text-sm font-medium">
+                <span class="hidden sm:inline">Admin</span>
+                <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-800">A</div>
+            </div>
+        </header>
+
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+
+        <aside id="sidebar" class="fixed left-0 top-16 z-40 h-[calc(100vh-4rem)] w-64 border-r border-gray-200 bg-white transition-transform -translate-x-full lg:translate-x-0 overflow-y-auto">
+            <nav class="flex flex-col gap-1 p-4">
+                <a href="/admin/dashboard" class="flex gap-2 hover:bg-amber-800 hover:text-white hover:rounded-2xl rounded-2xl transition ease-in-out duration-150 p-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-home-2"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l-2 0l9 -9l9 9l-2 0" /><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" /><path d="M10 12h4v4h-4z" /></svg>
+                    Dashboard
+                </a>
+                <a href="/admin/penjualan" class="flex gap-2 hover:bg-amber-800 hover:text-white hover:rounded-2xl rounded-2xl transition ease-in-out duration-150 p-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-shopping-cart"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 17h-11v-14h-2" /><path d="M6 5l14 1l-1 7h-13" /></svg>
+                    Penjualan
+                </a>
+                <a href="/admin/products" class="flex gap-2 hover:bg-amber-800 hover:text-white hover:rounded-2xl rounded-2xl transition ease-in-out duration-150 p-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-building-store"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 21l18 0" /><path d="M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4" /><path d="M5 21l0 -10.15" /><path d="M19 21l0 -10.15" /><path d="M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4" /></svg>
+                    Products
+                </a>
+                <a href="/admin/categories" class="flex gap-2 hover:bg-amber-800 hover:text-white hover:rounded-2xl rounded-2xl transition ease-in-out duration-150 p-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-category-2"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14 4h6v6h-6z" /><path d="M4 14h6v6h-6z" /><path d="M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M7 7m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /></svg>
+                    Categories
+                </a>
+                <a href="/admin/customers" class="flex gap-2 hover:bg-amber-800 hover:text-white hover:rounded-2xl rounded-2xl transition ease-in-out duration-150 p-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-users-group"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1" /><path d="M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M17 10h2a2 2 0 0 1 2 2v1" /><path d="M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M3 13v-1a2 2 0 0 1 2 -2h2" /></svg>
+                    Customers
+                </a>
+            </nav>
+        </aside>
+
+        <main class="pt-20 lg:ml-64 min-h-screen p-4 md:p-8">
+            <div class="container py-5 mx-auto">
+                <slot />
+            </div>
+        </main>
+
+        <footer class="lg:ml-64 bg-white border-t border-gray-200 p-6 mt-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+                <p>&copy; 2026 Harkat Store. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-amber-800 transition">Privacy</a>
+                    <a href="#" class="hover:text-amber-800 transition">Terms</a>
+                    <a href="#" class="hover:text-amber-800 transition">Contact</a>
+                </div>
+            </div>
+        </footer>
+
+        <script is:inline>
+            const btn = document.getElementById('menu-toggle');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+
+            function toggleSidebar() {
+                sidebar.classList.toggle('-translate-x-full');
+                overlay.classList.toggle('hidden');
+            }
+
+            btn.addEventListener('click', toggleSidebar);
+            overlay.addEventListener('click', toggleSidebar);
+        </script>
+    </body>
+</html>
+
+<style is:global>
+    /* CSS Grid dihilangkan untuk fleksibilitas mobile-first menggunakan positioning */
+    html, body {
+        height: 100%;
+        scroll-behavior: smooth;
+    }
+</style>

@@ -1,0 +1,91 @@
+---
+import WebLayout from "../layouts/WebLayout.astro";
+
+const resp = await fetch("http://localhost:3000/categories");
+const categories = await resp.json();
+
+const respProduct = await fetch("http://localhost:3000/products");
+const products = await respProduct.json();
+
+---
+
+<WebLayout title="Explore Our Collections">
+  
+  <section class="py-12 md:py-20 bg-gray-50/50">
+    <div class="container mx-auto px-4">
+      <div class="flex items-end justify-between mb-10">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">Categories</h2>
+          <p class="text-gray-500 mt-2 italic text-sm md:text-base">Find what you're looking for by interest</p>
+        </div>
+        <div class="h-1 flex-1 bg-gray-200 ml-8 mb-3 rounded-full hidden md:block opacity-30"></div>
+      </div>
+
+      <div class="flex overflow-x-auto pb-6 md:pb-0 md:grid md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6 no-scrollbar">
+        {categories.map((cat: any) => (
+          <a href={`/category/${cat.id}`} class="group flex-none w-40 md:w-auto">
+            <div class="relative overflow-hidden p-6 md:p-8 bg-white border border-gray-300 rounded-3xl shadow-sm transition-all duration-300 group-hover:shadow-xl group-hover:shadow-indigo-100 group-hover:-translate-y-1 group-active:scale-95 text-center">
+              <div class="absolute inset-0 bg-indigo-600 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
+              <h3 class="relative z-10 font-bold text-gray-700 group-hover:text-white transition-colors duration-300">
+                {cat.name}
+              </h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 md:py-24">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center gap-4 mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">Featured Products</h2>
+        <span class="px-3 py-1 bg-indigo-100 text-indigo-600 text-xs font-bold rounded-full uppercase tracking-widest">Hot Items</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
+        {products.map((prod: any) => (
+          <a href={`/product/${prod.id}`} class="group">
+            <div class="bg-white rounded-4xl border border-gray-100 overflow-hidden shadow-sm transition-all duration-500 hover:shadow-2xl hover:shadow-indigo-100 hover:-translate-y-2 flex flex-col h-full">
+              
+              <div class="aspect-square bg-gray-50 flex items-center justify-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-linear-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-gray-200 group-hover:scale-110 transition-transform duration-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
+              </div>
+
+              <div class="p-6 md:p-8">
+                <h3 class="text-xl font-bold text-gray-800 group-hover:text-indigo-600 transition-colors duration-300 mb-2 line-clamp-1">
+                  {prod.name}
+                </h3>
+                <div class="flex items-center justify-between mt-4 pt-4 border-t border-gray-50">
+                   <div>
+                      <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Price</p>
+                      <p class="text-xl font-black text-indigo-600 tracking-tight">{prod.price}</p>
+                   </div>
+                   <div class="w-10 h-10 bg-gray-900 text-white rounded-xl flex items-center justify-center group-hover:bg-indigo-600 transition-colors duration-300">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                   </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</WebLayout>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>

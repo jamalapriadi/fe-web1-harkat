@@ -1,0 +1,54 @@
+---
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+
+// Simulasi fetch data penjualan
+// const resp = await fetch("http://localhost:3000/sales");
+// const sales = await resp.json();
+
+// const formatIDR = (price) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(price);
+---
+
+<AdminLayout title="Sales Management">
+    <div class="container mx-auto px-4 py-10">
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <h2 class="text-3xl font-extrabold text-gray-900">Sales Transactions</h2>
+                <p class="text-gray-500">Kelola data transaksi dan laporan penjualan.</p>
+            </div>
+            <a href="/admin/penjualan/create" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-2xl font-bold shadow-lg shadow-indigo-200 transition-all flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor font-bold"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                Tambah Penjualan
+            </a>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
+            <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-100 text-xs uppercase tracking-widest font-bold text-gray-400">
+                    <tr>
+                        <th class="px-8 py-5">ID</th>
+                        <th class="px-8 py-5">Tanggal</th>
+                        <th class="px-8 py-5">Customer</th>
+                        <th class="px-8 py-5 text-right">Total</th>
+                        <th class="px-8 py-5 text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-50">
+                    <!-- {sales.map((sale) => (
+                        <tr class="hover:bg-gray-50/50 transition-colors">
+                            <td class="px-8 py-5 font-mono text-indigo-600 font-bold">#SAL-{sale.id}</td>
+                            <td class="px-8 py-5 text-gray-600">{new Date(sale.tanggal).toLocaleDateString('id-ID')}</td>
+                            <td class="px-8 py-5 font-semibold text-gray-700">{sale.customer_name}</td>
+                            <td class="px-8 py-5 text-right font-bold text-gray-900">{formatIDR(sale.total_penjualan)}</td>
+                            <td class="px-8 py-5 text-center">
+                                <div class="flex justify-center gap-2">
+                                    <a href={`/admin/sales/edit/${sale.id}`} class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">Edit</a>
+                                    <button class="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors">Hapus</button>
+                                </div>
+                            </td>
+                        </tr>
+                    ))} -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</AdminLayout>
